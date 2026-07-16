@@ -9,6 +9,7 @@ const ITEMS = [
   'Artist',
   'Radio Personality',
   'Voice Artist',
+  'Up-and-Coming Actress',
   'Painter',
   'Traveler',
   'Scuba Diver',
@@ -52,7 +53,7 @@ export function Marquee() {
     <div
       ref={ref}
       className="overflow-hidden bg-plum py-4 text-white"
-      aria-label="Brandy is an artist, radio personality, voice artist, painter, traveler and scuba diver who speaks four languages"
+      aria-label="Brandy is an artist, radio personality, voice artist, up-and-coming actress, painter, traveler and scuba diver who speaks four languages"
     >
       <div className="marquee-track marquee-track-js flex w-max whitespace-nowrap">
         <div aria-hidden>{row}</div>

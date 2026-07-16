@@ -5,6 +5,7 @@ import { LINKS, OF_LABEL, EXTERNAL } from '@/lib/constants'
 import { prefersReducedMotion } from '@/lib/utils'
 import heroImg from '@/assets/img/hero-rainbow.jpg'
 import smileImg from '@/assets/img/smile-fangs.jpg'
+import starlightImg from '@/assets/img/glam-starlight.jpg'
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -74,6 +75,9 @@ export function Hero() {
               className="aspect-[4/5] w-full rounded-xl object-cover lg:aspect-[3/3.4]"
               fetchPriority="high"
             />
+          </div>
+          <div className="hero-mini sticker floaty absolute -top-8 -right-3 w-28 rotate-6 sm:-right-6 sm:w-36" style={{ ['--r' as string]: '6deg' }}>
+            <img src={starlightImg} alt="Brandy under the starlit roof of a Rolls-Royce" className="aspect-[4/5] w-full rounded-lg object-cover object-top" loading="lazy" />
           </div>
           <div className="hero-mini sticker floaty absolute -bottom-8 -left-6 w-28 -rotate-6 sm:w-36" style={{ ['--r' as string]: '-6deg' }}>
             <img src={smileImg} alt="Close-up of Brandy's playful smile" className="aspect-square w-full rounded-lg object-cover object-[50%_22%]" loading="lazy" />

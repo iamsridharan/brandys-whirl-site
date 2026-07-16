@@ -17,7 +17,7 @@ const POSTCARDS = [
   { src: balconyImg, alt: 'Brandy on a high balcony over a riverside city', caption: 'room with a view', rotate: '-rotate-2' },
   { src: chandelierImg, alt: 'Brandy beneath a chandelier in an elegant hall', caption: 'a little fancy', rotate: 'rotate-3' },
   { src: penthouseImg, alt: 'Brandy watching the sea from a penthouse window', caption: 'ocean daydreams', rotate: '-rotate-1' },
-  { src: beachImg, alt: 'Brandy relaxing in the shallows at a busy beach', caption: 'salt water therapy', rotate: 'rotate-2' },
+  { src: beachImg, alt: 'Brandy relaxing in the island shallows at Bocas del Toro, Panama', caption: 'Bocas del Toro, Panamá', rotate: 'rotate-2' },
 ]
 
 export function TravelCollage() {

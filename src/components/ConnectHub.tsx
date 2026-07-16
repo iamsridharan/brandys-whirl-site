@@ -6,6 +6,7 @@ import {
   FacebookLogo,
   TiktokLogo,
   SnapchatLogo,
+  TwitchLogo,
   EnvelopeSimple,
   CurrencyDollar,
   ArrowUpRight,
@@ -21,7 +22,7 @@ const SOCIALS = [
   { href: LINKS.instagram, label: 'Instagram', handle: '@brandyswhirl2', Icon: InstagramLogo },
   { href: LINKS.facebook, label: 'Facebook', handle: 'Brandy’s Whirl', Icon: FacebookLogo },
   { href: LINKS.tiktok, label: 'TikTok', handle: '@brandyswhirl', Icon: TiktokLogo },
-  { href: LINKS.snapchat, label: 'Snapchat', handle: '@brandyswhirl', Icon: SnapchatLogo },
+  { href: LINKS.snapchat, label: 'Snapchat', handle: '@BrandyRareArt', Icon: SnapchatLogo },
 ]
 
 export function ConnectHub() {
@@ -85,7 +86,7 @@ export function ConnectHub() {
           <a
             href={LINKS.cashapp}
             {...EXTERNAL}
-            className="hub-card group flex flex-col justify-between gap-8 rounded-3xl bg-plum p-8 text-white transition-transform duration-300 hover:-translate-y-1 lg:row-span-2"
+            className="hub-card group flex flex-col justify-between gap-8 rounded-3xl bg-plum p-8 text-white transition-transform duration-300 hover:-translate-y-1 lg:row-span-3"
           >
             <div>
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-goldfoil/20">
@@ -105,6 +106,7 @@ export function ConnectHub() {
             </span>
           </a>
 
+          {/* wide card: her newest channel gets its own row */}
           {SOCIALS.map(({ href, label, handle, Icon }) => (
             <a
               key={label}
@@ -126,6 +128,24 @@ export function ConnectHub() {
               />
             </a>
           ))}
+          <a
+            href={LINKS.twitch}
+            {...EXTERNAL}
+            className="hub-card group flex items-center gap-5 rounded-3xl bg-white p-6 shadow-[0_18px_50px_-24px_rgb(61_12_47/0.25)] transition-transform duration-300 hover:-translate-y-1 lg:col-span-2"
+          >
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blush text-hotpink">
+              <TwitchLogo size={28} weight="fill" />
+            </span>
+            <span className="min-w-0">
+              <span className="block font-display text-xl font-bold">Twitch</span>
+              <span className="block truncate text-sm text-plum/60">@BrandysWhirl · live streams coming soon</span>
+            </span>
+            <ArrowUpRight
+              size={22}
+              weight="bold"
+              className="ml-auto shrink-0 text-bubblegum transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-hotpink"
+            />
+          </a>
         </div>
 
         {/* tier 4: email, outside the grid so it can never collide with the cards */}

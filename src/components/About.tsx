@@ -66,10 +66,10 @@ export function About() {
             I'm Brandy, so glad you're here.
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-plum/80">
-            I'm an artist, radio personality and voice artist with a deep love for nature,
-            authenticity and living with intention. I graduated from UCI and the School of
-            Broadcasting &amp; Communications in California, and my paintings are filled with bold
-            color, my kitties, kachinas and the untamed beauty of the Southwest.
+            I'm an artist, radio personality, voice artist and up-and-coming actress with a deep
+            love for nature, authenticity and living with intention. I graduated from UCI and the
+            School of Broadcasting &amp; Communications in California. My paintings are filled with
+            bold color, my kitties, kachinas and the untamed beauty of the Southwest.
           </p>
           <Card className="mt-8 border-l-4 border-hotpink bg-blush/60">
             <p className="text-lg font-medium leading-relaxed">

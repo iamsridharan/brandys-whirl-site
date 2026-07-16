@@ -15,6 +15,7 @@ import { Footer } from '@/components/Footer'
 import { FloatingCta } from '@/components/FloatingCta'
 import { WhirlRibbon } from '@/components/WhirlRibbon'
 import { PageSparkles } from '@/components/PageSparkles'
+import { DesignerPopup } from '@/components/DesignerPopup'
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
       </main>
       <Footer />
       <FloatingCta />
+      <DesignerPopup />
     </div>
   )
 }

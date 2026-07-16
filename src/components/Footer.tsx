@@ -3,6 +3,7 @@ import {
   XLogo,
   TiktokLogo,
   SnapchatLogo,
+  TwitchLogo,
   YoutubeLogo,
   FacebookLogo,
   EnvelopeSimple,
@@ -15,6 +16,7 @@ const SOCIALS = [
   { href: LINKS.x, label: 'X', Icon: XLogo },
   { href: LINKS.tiktok, label: 'TikTok', Icon: TiktokLogo },
   { href: LINKS.snapchat, label: 'Snapchat', Icon: SnapchatLogo },
+  { href: LINKS.twitch, label: 'Twitch', Icon: TwitchLogo },
   { href: LINKS.youtube, label: 'YouTube', Icon: YoutubeLogo },
   { href: LINKS.facebook, label: 'Facebook', Icon: FacebookLogo },
   { href: LINKS.email, label: 'Email', Icon: EnvelopeSimple },
@@ -54,6 +56,21 @@ export function Footer() {
         · BrandysWhirl@gmail.com
       </p>
       <p className="mt-3 text-xs text-white/35">© 2026 Brandy's Whirl · 18+ only</p>
+
+      <div className="mx-auto mt-12 max-w-md border-t border-white/10 pt-8">
+        <a
+          href={LINKS.designer}
+          {...EXTERNAL}
+          className="group inline-flex items-center gap-3 rounded-full bg-white/5 px-6 py-3 transition-colors hover:bg-white/10"
+        >
+          <InstagramLogo size={20} weight="fill" className="shrink-0 text-bubblegum" />
+          <span className="text-sm text-white/70">
+            Designed with <span aria-hidden className="text-hotpink">♥</span> by{' '}
+            <span className="font-display text-base font-bold text-gradient">Sridharan</span>{' '}
+            <span className="font-semibold text-bubblegum group-hover:underline underline-offset-4">@sridharan_</span>
+          </span>
+        </a>
+      </div>
     </footer>
   )
 }
