@@ -9,7 +9,7 @@ import hairImg from '@/assets/img/signature-hair.jpg'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const CHIPS = ['Four languages', 'Knee-length hair', 'Emerald eyes', 'Playful fangs', 'Tiny freckles']
+const CHIPS = ['Multilingual', 'Knee-length hair', 'Emerald eyes', 'Playful fangs', 'Tiny freckles']
 
 export function About() {
   const ref = useRef<HTMLElement>(null)
@@ -74,7 +74,7 @@ export function About() {
           <Card className="mt-8 border-l-4 border-hotpink bg-blush/60">
             <p className="text-lg font-medium leading-relaxed">
               Music has been part of my journey since I was fifteen, when I became friends with
-              2Pac and Suge Knight. A front-row seat to a remarkable chapter of hip-hop culture.
+              Tupac and Suge Knight. A front-row seat to a remarkable chapter of hip-hop culture.
             </p>
           </Card>
           <div className="about-chips mt-8 flex flex-wrap gap-3">

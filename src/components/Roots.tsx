@@ -3,14 +3,14 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { prefersReducedMotion } from '@/lib/utils'
 import fieldImg from '@/assets/img/roots-sunset-field.jpg'
-import mountainImg from '@/assets/img/roots-mountain-walk.jpg'
+import desertSkyImg from '@/assets/img/desert-sky.jpg'
 import desertImg from '@/assets/img/desert-wind.jpg'
 import gardenImg from '@/assets/img/garden-path.jpg'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const STRIP = [
-  { src: mountainImg, alt: 'Brandy walking toward snow-capped New Mexico mountains' },
+  { src: desertSkyImg, alt: 'Brandy under big New Mexico skies with snow-capped mountains behind her' },
   { src: gardenImg, alt: 'Brandy strolling a brick garden path' },
   { src: desertImg, alt: 'Wind catching Brandy\'s hair in the high desert' },
 ]
