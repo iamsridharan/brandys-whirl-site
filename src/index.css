@@ -9,9 +9,9 @@
   --color-turq: #2ec4b6;
   --color-plum: #3d0c2f;
   --color-goldfoil: #e8b04b;
-  /* contrast-safe partners: rose = small pink text/labels on light bg (5.1:1 vs white, 4.9:1 on cream);
-     ember = deep sunset for the CTA gradient end */
-  --color-rose: #d6006f;
+  /* contrast-safe partners: rose = small pink text/labels on light bg (5.8:1 on white, 5.5:1 on cream,
+     4.8:1 on blush); ember = deep sunset for the CTA gradient end */
+  --color-rose: #c8005f;
   --color-ember: #d9481a;
 
   --font-display: "Playfair Display Variable", "Playfair Display", serif;

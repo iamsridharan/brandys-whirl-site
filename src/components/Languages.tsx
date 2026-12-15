@@ -1,26 +1,56 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { prefersReducedMotion } from '@/lib/utils'
+import { cn, prefersReducedMotion } from '@/lib/utils'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const WORDS = ['Hello', 'Hola', 'Ciao', 'Olá']
+// Each greeting is an outline with a solid copy laid on top; the solid copy is wiped in
+// (clip-path) as the words scroll toward the middle of the screen. Natural CSS = filled,
+// so reduced motion (or no JS) simply shows the colored words.
+const ROWS = [
+  [
+    { word: 'Hello', tone: 'plum' },
+    { word: 'Hola', tone: 'pink' },
+  ],
+  [
+    { word: 'Ciao', tone: 'plum' },
+    { word: 'Olá', tone: 'pink' },
+  ],
+] as const
 
-// A pure typographic moment: giant outlined greetings drifting sideways as you scroll past.
+const TONE = {
+  plum: { stroke: '[-webkit-text-stroke-color:var(--color-plum)]', fill: 'text-plum' },
+  pink: { stroke: '[-webkit-text-stroke-color:var(--color-hotpink)]', fill: 'text-hotpink' },
+}
+
 export function Languages() {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (!ref.current || prefersReducedMotion()) return
     const ctx = gsap.context(() => {
+      const drift = () => Math.min(window.innerWidth * 0.04, 56)
+      const scroll = () => ({
+        trigger: ref.current,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+        invalidateOnRefresh: true,
+      })
+      // the two rows drift in opposite directions
+      gsap.fromTo('.lang-row-a', { x: drift }, { x: () => -drift(), ease: 'none', scrollTrigger: scroll() })
+      gsap.fromTo('.lang-row-b', { x: () => -drift() }, { x: drift, ease: 'none', scrollTrigger: scroll() })
+      // outline -> fill, word by word, finishing as the greetings cross the middle of the viewport
       gsap.fromTo(
-        '.lang-row',
-        { x: 60 },
+        '.lang-fill',
+        { clipPath: 'inset(0% 100% 0% 0%)' },
         {
-          x: -60,
+          clipPath: 'inset(0% 0% 0% 0%)',
           ease: 'none',
-          scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true },
+          duration: 1,
+          stagger: 0.55,
+          scrollTrigger: { trigger: '.lang-words', start: 'top 85%', end: 'bottom 50%', scrub: 0.6 },
         },
       )
       gsap.from('.lang-copy', {
@@ -35,25 +65,52 @@ export function Languages() {
   }, [])
 
   return (
-    <section ref={ref} className="overflow-hidden bg-gradient-to-b from-cream to-blush py-20 text-center sm:py-24">
-      <div className="lang-row flex w-max items-baseline gap-10 whitespace-nowrap pl-[8vw]" aria-label="Hello in English, Spanish, Italian and Portuguese">
-        {WORDS.map((word, i) => (
-          <span
-            key={word}
-            aria-hidden
-            className={`font-display text-[clamp(4.5rem,11vw,9.5rem)] font-black leading-none ${
-              i % 2
-                ? 'text-hotpink'
-                : 'text-transparent [-webkit-text-stroke:2.5px_#3d0c2f]'
-            }`}
+    <section
+      ref={ref}
+      aria-labelledby="languages-title"
+      className="overflow-hidden bg-gradient-to-b from-cream to-blush py-20 text-center sm:py-28"
+    >
+      <h2 id="languages-title" className="sr-only">
+        Hello in English, Spanish, Italian and Portuguese
+      </h2>
+
+      <div
+        aria-hidden
+        className="lang-words mx-auto max-w-[1400px] px-4 font-display text-[clamp(4rem,12vw,10.5rem)] leading-none font-black tracking-[-0.01em] sm:px-8 lg:px-[4vw]"
+      >
+        {ROWS.map((row, r) => (
+          <div
+            key={r}
+            className={cn(
+              'flex gap-x-[0.3em] whitespace-nowrap',
+              r === 0 ? 'lang-row-a justify-start' : 'lang-row-b -mt-[0.18em] justify-end',
+            )}
           >
-            {word}
-          </span>
+            {row.map(({ word, tone }) => (
+              <span key={word} className="relative inline-block px-[0.04em] py-[0.14em]">
+                <span
+                  className={cn(
+                    'block text-transparent [-webkit-text-stroke-width:2px] sm:[-webkit-text-stroke-width:3px]',
+                    TONE[tone].stroke,
+                  )}
+                >
+                  {word}
+                </span>
+                <span className={cn('lang-fill absolute inset-0 px-[0.04em] py-[0.14em]', TONE[tone].fill)}>
+                  {word}
+                </span>
+              </span>
+            ))}
+          </div>
         ))}
       </div>
-      <p className="lang-copy mx-auto mt-10 max-w-xl px-4 text-lg text-plum/80">
-        Four languages, one heart. I love connecting with people from every corner of the world,
-        because every culture has something beautiful to teach us.
+
+      <p className="lang-copy mx-auto mt-12 max-w-xl px-4 text-lg leading-relaxed text-plum/80 sm:mt-14">
+        <span className="mb-2 block font-display text-2xl font-normal text-plum italic sm:text-3xl">
+          Four languages, one heart.
+        </span>{' '}
+        I love connecting with people from every corner of the world, because every culture has something
+        beautiful to teach us.
       </p>
     </section>
   )
