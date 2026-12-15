@@ -107,7 +107,7 @@ export function Languages() {
 
       <p className="lang-copy mx-auto mt-12 max-w-xl px-4 text-lg leading-relaxed text-plum/80 sm:mt-14">
         <span className="mb-2 block font-display text-2xl font-normal text-plum italic sm:text-3xl">
-          Four languages, one heart.
+          Multilingual, one heart.
         </span>{' '}
         I love connecting with people from every corner of the world, because every culture has something
         beautiful to teach us.

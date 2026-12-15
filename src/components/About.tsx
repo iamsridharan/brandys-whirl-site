@@ -7,13 +7,14 @@ import hairImg from '@/assets/img/signature-hair.jpg'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// "Multilingual" is the client's own word for it; it closes the list as a full-width row.
+// "Multilingual" and "Cute Little Feet" are the client's own additions (six items: an even 2-column grid).
 const DETAILS = [
   { label: 'Hair', value: 'nearly knee-length' },
   { label: 'Eyes', value: 'emerald green' },
   { label: 'Freckles', value: 'tiny, across the nose' },
   { label: 'Smile', value: 'playful little fangs' },
-  { label: 'Multilingual', value: 'English · Spanish · Italian · Portuguese', wide: true },
+  { label: 'Feet', value: 'cute and little' },
+  { label: 'Multilingual', value: 'English · Spanish · Italian · Portuguese' },
 ]
 
 export function About() {
@@ -135,8 +136,8 @@ export function About() {
           <div className="about-details mt-12">
             <h3 className="font-display text-xl font-bold">Signature details</h3>
             <dl className="mt-4 grid border-b border-plum/15 sm:grid-cols-2 sm:gap-x-10">
-              {DETAILS.map(({ label, value, wide }) => (
-                <div key={label} className={`about-detail border-t border-plum/15 py-4 ${wide ? 'sm:col-span-2' : ''}`}>
+              {DETAILS.map(({ label, value }) => (
+                <div key={label} className="about-detail border-t border-plum/15 py-4">
                   <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-rose">{label}</dt>
                   <dd className="mt-1.5 font-display text-[1.1875rem] leading-snug text-plum">{value}</dd>
                 </div>

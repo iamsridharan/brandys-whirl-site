@@ -107,8 +107,8 @@ export function ConnectHub() {
               this is the one that matters
             </p>
             <p className="mt-6 max-w-full break-words font-display leading-none sm:mt-7">
-              <span className="block text-[clamp(1.25rem,2.6vw,2.125rem)] font-normal italic text-bubblegum sm:inline">onlyfans.com/</span>
-              <span className="block pt-1 text-[clamp(3.25rem,10vw,7.5rem)] font-black tracking-[-0.03em] text-white sm:inline sm:pt-0">rareart</span>
+              <span className="block text-[clamp(1.25rem,2.6vw,2.125rem)] font-normal italic text-bubblegum sm:inline">VIP </span>
+              <span className="block pt-1 text-[clamp(3.25rem,10vw,7.5rem)] font-black tracking-[-0.03em] text-white sm:inline sm:pt-0">Rare Art</span>
             </p>
             <span aria-hidden className="mt-7 h-px w-16 bg-gradient-to-r from-transparent via-goldfoil to-transparent sm:mt-9" />
             <ButtonLink href={LINKS.onlyfans} {...EXTERNAL} size="lg" className="mt-7 sm:mt-9">

@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { prefersReducedMotion } from '@/lib/utils'
 import fieldImg from '@/assets/img/roots-sunset-field.jpg'
-import desertSkyImg from '@/assets/img/desert-sky.jpg'
+import fieldBrightImg from '@/assets/img/field-bright.jpg'
 import desertImg from '@/assets/img/desert-wind.jpg'
 import gardenImg from '@/assets/img/garden-path.jpg'
 
@@ -15,8 +15,8 @@ gsap.registerPlugin(ScrollTrigger)
 // overlapping beneath them (2 + 1).
 const STRIP = [
   {
-    src: desertSkyImg,
-    alt: 'Brandy under big New Mexico skies with snow-capped mountains behind her',
+    src: fieldBrightImg,
+    alt: 'Brandy in red, standing in a sunny New Mexico meadow under a bright blue sky',
     frame: 'arch-frame',
     item: 'lg:col-span-4 lg:mt-44',
     img: 'aspect-[3/5] lg:aspect-[3/4] object-[50%_40%]',

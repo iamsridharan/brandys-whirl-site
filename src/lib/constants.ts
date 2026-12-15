@@ -12,6 +12,8 @@ export const LINKS = {
   designer: 'https://www.instagram.com/sridharan_',
 } as const
 
-export const OF_LABEL = 'Join My OnlyFans'
+// Visible copy says "Fanpage", never "OnlyFans" (matches the live site; keeps link-in-bio safe on social apps).
+// The link itself still goes to OnlyFans.
+export const OF_LABEL = 'Join My Fanpage'
 
 export const EXTERNAL = { target: '_blank', rel: 'noopener noreferrer' } as const

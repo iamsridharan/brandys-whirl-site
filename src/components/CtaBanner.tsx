@@ -68,7 +68,7 @@ export function CtaBanner() {
           want the unfiltered whirl?
         </p>
         <h2 className="mt-3 max-w-[16ch] font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.02] font-black tracking-[-0.02em]">
-          The real me lives on <em className="font-normal italic">OnlyFans</em>.
+          The real me lives on my <em className="font-normal italic">Fanpage</em>.
         </h2>
         <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/85">
           Daily life, behind the scenes, and a direct line to me. Created with genuine

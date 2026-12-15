@@ -67,7 +67,7 @@ export function Footer() {
                 {...EXTERNAL}
                 className={`rounded-sm font-semibold text-bubblegum underline-offset-4 hover:underline ${FOCUS}`}
               >
-                OnlyFans
+                Fanpage
               </a>{' '}
               · BrandysWhirl@gmail.com
             </p>
