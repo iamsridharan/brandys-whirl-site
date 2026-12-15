@@ -9,6 +9,10 @@
   --color-turq: #2ec4b6;
   --color-plum: #3d0c2f;
   --color-goldfoil: #e8b04b;
+  /* contrast-safe partners: rose = small pink text/labels on light bg (5.1:1 vs white, 4.9:1 on cream);
+     ember = deep sunset for the CTA gradient end */
+  --color-rose: #d6006f;
+  --color-ember: #d9481a;
 
   --font-display: "Playfair Display Variable", "Playfair Display", serif;
   --font-script: "Great Vibes", cursive;
@@ -17,7 +21,53 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* anchor jumps clear the fixed nav */
 }
+
+@layer base {
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+  ::selection { background: #ff8ac5; color: #3d0c2f; }
+  /* one consistent keyboard focus ring for every link/button that doesn't style its own */
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--color-rose);
+    outline-offset: 3px;
+  }
+}
+
+/* Section label: editorial Playfair italic with a short rule. Script (font-script) is reserved
+   for handwriting moments only: logo, splash, photo captions, the "Love, Brandy" sign-off. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--color-rose);
+}
+.eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.eyebrow-light { color: var(--color-bubblegum); }
+@media (min-width: 640px) { .eyebrow { font-size: 1.375rem; } }
+
+/* Signature shape: an adobe-style arch (New Mexico) used for hero/portrait frames */
+.arch { border-radius: 999px 999px 1.25rem 1.25rem; }
+.arch-frame {
+  background: #fff;
+  padding: 0.625rem;
+  border-radius: 999px 999px 1.75rem 1.75rem;
+  box-shadow: 0 30px 60px -28px rgb(214 0 111 / 0.4), 0 2px 0 rgb(61 12 47 / 0.04);
+}
+.arch-frame > img, .arch-frame > video { border-radius: 999px 999px 1.25rem 1.25rem; }
+@media (min-width: 640px) { .arch-frame { padding: 0.75rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -30,7 +80,7 @@ body {
   overflow-x: hidden;
 }
 
-/* z-index scale: 10 nav · 40 floating cta · 50 splash · 60 grain */
+/* z-index scale: 5 ambient (sparkles/ribbon) · 10 nav · 40 floating cta + popup · 50 splash · 60 grain · 70 skip link */
 .grain::after {
   content: "";
   position: fixed;
