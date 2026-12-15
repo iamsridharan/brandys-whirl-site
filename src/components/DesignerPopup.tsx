@@ -5,7 +5,10 @@ import { LINKS, EXTERNAL } from '@/lib/constants'
 import { prefersReducedMotion } from '@/lib/utils'
 
 // Small designer-credit toast: slides in from the bottom-left 10s after load,
-// once per session, always dismissible.
+// once per session, always dismissible. Tablet/desktop only: on phones it would
+// sit on top of the floating OnlyFans button, and the footer already carries the credit.
+const MIN_WIDTH = '(min-width: 768px)'
+
 export function DesignerPopup() {
   const [show, setShow] = useState(false)
   const [closing, setClosing] = useState(false)
@@ -13,6 +16,7 @@ export function DesignerPopup() {
 
   useEffect(() => {
     if (sessionStorage.getItem('bw-designer-seen') === '1') return
+    if (!window.matchMedia(MIN_WIDTH).matches) return
     const t = window.setTimeout(() => {
       sessionStorage.setItem('bw-designer-seen', '1')
       setShow(true)

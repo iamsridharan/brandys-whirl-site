@@ -14,7 +14,10 @@ export function FloatingCta() {
     if (!ref.current) return
     const el = ref.current
     if (prefersReducedMotion()) {
-      el.style.transform = 'translateY(0)'
+      // Tailwind v4's translate-y-24 sets the CSS `translate` property, which stacks on top of
+      // `transform`, so both must be cleared or the button stays parked below the screen
+      el.style.translate = 'none'
+      el.style.transform = 'none'
       el.style.opacity = '1'
       return
     }

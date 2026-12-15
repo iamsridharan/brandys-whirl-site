@@ -51,7 +51,7 @@ export function Hero() {
             whirlwind, worldwide
           </p>
           <h1 className="font-display font-black uppercase leading-[0.95] tracking-tight text-[clamp(3.2rem,10vw,7rem)]">
-            <span className="block overflow-hidden"><span className="hero-line block">Brandy's</span></span>
+            <span className="block overflow-hidden"><span className="hero-line block">Brandy's</span></span>{' '}
             <span className="block overflow-hidden"><span className="hero-line block text-gradient pb-2">Whirl</span></span>
           </h1>
           <p className="hero-sub mt-5 max-w-md text-lg sm:text-xl text-plum/75">

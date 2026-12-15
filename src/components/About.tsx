@@ -44,7 +44,7 @@ export function About() {
   }, [])
 
   return (
-    <section id="about" ref={ref} className="mx-auto max-w-[1400px] px-4 py-24 sm:px-8 sm:py-32">
+    <section id="about" ref={ref} className="mx-auto max-w-[1400px] overflow-x-clip px-4 py-24 sm:px-8 sm:py-32">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="about-photo sticker -rotate-2">
@@ -55,7 +55,7 @@ export function About() {
               loading="lazy"
             />
           </div>
-          <div className="sticker floaty absolute -right-4 -bottom-10 w-32 rotate-6 sm:w-40" style={{ ['--r' as string]: '6deg' }}>
+          <div className="sticker floaty absolute right-0 -bottom-10 w-32 sm:-right-4 rotate-6 sm:w-40" style={{ ['--r' as string]: '6deg' }}>
             <img src={hairImg} alt="Brandy's nearly knee-length brunette hair" className="aspect-[3/4] w-full rounded-lg object-cover" loading="lazy" />
           </div>
         </div>

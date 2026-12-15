@@ -82,7 +82,8 @@ export function ConnectHub() {
         </div>
 
         {/* tier 2: Cash App · tier 3: socials */}
-        <div className="hub-grid mt-6 grid gap-5 lg:grid-cols-3">
+        {/* grid-cols-1 = minmax(0,1fr): stops the long Twitch handle from widening the column past the phone screen */}
+        <div className="hub-grid mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
           <a
             href={LINKS.cashapp}
             {...EXTERNAL}

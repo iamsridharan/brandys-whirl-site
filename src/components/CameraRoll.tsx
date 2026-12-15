@@ -4,23 +4,21 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { prefersReducedMotion } from '@/lib/utils'
 import spacebunsImg from '@/assets/img/selfie-spacebuns.jpg'
 import serapeImg from '@/assets/img/glam-serape.jpg'
-import starlightImg from '@/assets/img/glam-starlight.jpg'
 import whiteImg from '@/assets/img/portrait-white.jpg'
 import blueDressImg from '@/assets/img/glam-blue-dress.jpg'
 import fitImg from '@/assets/img/fit-mirror-01.jpg'
 import heelsImg from '@/assets/img/mirror-heels.jpg'
-import desertImg from '@/assets/img/desert-sky.jpg'
+import mountainImg from '@/assets/img/roots-mountain-walk.jpg'
 import beachImg from '@/assets/img/beach-sun.jpg'
 import nightImg from '@/assets/img/glam-night.jpg'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const SHOTS = [
-  { src: starlightImg, alt: 'Brandy under a starlit car roof' },
   { src: spacebunsImg, alt: 'Brandy with space buns in the car' },
   { src: serapeImg, alt: 'Brandy in a colorful serape cap' },
   { src: whiteImg, alt: 'Brandy smiling in a white dress' },
-  { src: desertImg, alt: 'Brandy under huge desert skies' },
+  { src: mountainImg, alt: 'Brandy walking toward snow-capped New Mexico mountains' },
   { src: blueDressImg, alt: 'Brandy in a fitted blue dress' },
   { src: fitImg, alt: 'Brandy in a crop top mirror selfie' },
   { src: beachImg, alt: 'Brandy sunbathing at the beach' },

@@ -40,7 +40,7 @@ export function TravelCollage() {
   }, [])
 
   return (
-    <section ref={ref} className="bg-gradient-to-b from-cream via-blush/70 to-blush pt-24 pb-0 sm:pt-28">
+    <section ref={ref} className="overflow-x-clip bg-gradient-to-b from-cream via-blush/70 to-blush pt-24 pb-0 sm:pt-28">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="max-w-2xl">
           <h2 className="font-display text-4xl font-black sm:text-5xl">
