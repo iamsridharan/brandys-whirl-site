@@ -21,9 +21,15 @@ function App() {
   return (
     <div className="grain">
       <SplashGate />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-plum focus:px-5 focus:py-3 focus:font-semibold focus:text-white"
+      >
+        Skip to content
+      </a>
       <Navbar />
       <PageSparkles />
-      <main className="relative">
+      <main id="main" tabIndex={-1} className="relative outline-none">
         <WhirlRibbon />
         <Hero />
         <Marquee />
